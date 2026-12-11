@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { GOOGLE_SCRIPT_URL } from '../config';
 import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
@@ -15,7 +16,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '', eventName 
     guests: '1',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const scriptUrl = "https://script.google.com/macros/s/AKfycbyLjR32BXVu98JEMqmTD3g1FqfSicHzdntG4QJQ5cMY3QlevO0yKkD7o-aPapCB2j8J/exec";
+  const scriptUrl = GOOGLE_SCRIPT_URL;
 
   useEffect(() => {
     if (inviteeName) {

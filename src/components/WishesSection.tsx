@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { GOOGLE_SCRIPT_URL } from '../config';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, Loader2, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
@@ -35,7 +36,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ eventParam = 'both
       setFormData(prev => ({ ...prev, name: inviteeName }));
     }
   }, [inviteeName]);
-  const scriptUrl = "https://script.google.com/macros/s/AKfycbyLjR32BXVu98JEMqmTD3g1FqfSicHzdntG4QJQ5cMY3QlevO0yKkD7o-aPapCB2j8J/exec";
+  const scriptUrl = GOOGLE_SCRIPT_URL;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
