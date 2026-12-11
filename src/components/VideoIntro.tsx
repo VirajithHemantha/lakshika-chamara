@@ -122,7 +122,7 @@ export function VideoIntro({
             <div className="intro-content">
               <div className="mt-12 mb-auto text-white drop-shadow-md">
                 <p className="uppercase tracking-[0.4em] text-xl sm:text-2xl font-bold mb-2 opacity-90 font-sinhala">මංගල ආරාධනය</p>
-                <h1 className="font-sinhala text-5xl sm:text-6xl lg:text-7xl drop-shadow-lg tracking-wide">ලක්ෂිකා & චාමර</h1>
+                <h1 className="font-sinhala text-5xl sm:text-6xl lg:text-7xl drop-shadow-lg tracking-wide">ලක්ෂිකා & විරාජ්</h1>
               </div>
               <button className="view-invitation-btn font-sinhala" onClick={handleEnter}>
                 ආරාධනා පත්‍රය බලන්න

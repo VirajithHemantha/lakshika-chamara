@@ -96,7 +96,7 @@ export function InvitationContent({
               <div className="absolute -inset-3 sm:-inset-5 border-[1.5px] border-brand-lavender/40 rounded-[2.5rem] translate-x-2 translate-y-2" />
               <img
                 src="/DSC04045.jpg"
-                alt="ලක්ෂිකා & චාමර"
+                alt="ලක්ෂිකා & විරාජ්"
                 loading="lazy"
                 className="relative w-full max-h-[80vh] object-cover rounded-[2rem] shadow-[0_20px_50px_rgba(176,137,104,0.25)]"
               />
@@ -129,18 +129,6 @@ export function InvitationContent({
         </div>
       </DeferredMount>
 
-      <DeferredMount active={active} delay={420} minHeight="30vh">
-        <div className="py-10 sm:py-32 bg-brand-blush relative overflow-hidden">
-          <RSVPForm inviteeName={fullInviteeName} eventName={eventLabel} eventParam={eventParam} />
-        </div>
-      </DeferredMount>
-
-      <DeferredMount active={active} delay={480} minHeight="30vh">
-        <div className="py-10 sm:py-32 bg-gradient-to-b from-brand-blush to-white relative mt-10 overflow-hidden">
-          <WishesSection eventParam={eventParam} inviteeName={fullInviteeName} />
-        </div>
-      </DeferredMount>
-
       <DeferredMount active={active} delay={500} minHeight="40vh">
         <div className="py-8 sm:py-24 bg-white relative overflow-hidden flex justify-center items-center px-4">
           <div className="w-full max-w-5xl rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(176,137,104,0.15)] border border-brand-lavender/30">
@@ -156,20 +144,18 @@ export function InvitationContent({
         </div>
       </DeferredMount>
 
-      <DeferredMount active={active} delay={520}>
-        <footer className="py-8 bg-white border-t border-brand-lavender/20 text-center relative overflow-hidden mt-10">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-lavender/10 blur-[80px] rounded-full pointer-events-none" />
-          <Heart className="w-6 h-6 mx-auto mb-6 text-brand-plum fill-brand-lavender/20" />
-          <p className="font-names text-4xl sm:text-5xl text-stone-800 mb-1">ලක්ෂිකා සහ චාමර</p>
-
-          <span className="text-sm sm:text-base uppercase tracking-[0.4em] font-sans text-stone-400 font-semibold block mb-8">
-            January 20, 2027
-          </span>
-          <p className="text-stone-400 text-base mt-4 font-sans tracking-wider">
-            ඔබටත් මෙවැනි අලංකාර මංගල වෙබ් අඩවියක් අවශ්‍යද? සාදාගන්න <a target="_blank" rel="noreferrer" className="text-brand-plum font-bold hover:text-brand-rose transition-colors underline decoration-brand-plum/30 hover:decoration-brand-rose" href="https://wa.me/94707819074">invitemint</a>
-          </p>
-        </footer>
+      <DeferredMount active={active} delay={420} minHeight="30vh">
+        <div className="py-10 sm:py-32 bg-brand-blush relative overflow-hidden">
+          <RSVPForm inviteeName={fullInviteeName} eventName={eventLabel} eventParam={eventParam} />
+        </div>
       </DeferredMount>
+
+      <DeferredMount active={active} delay={480} minHeight="30vh">
+        <div className="py-10 sm:py-32 bg-gradient-to-b from-brand-blush to-white relative mt-10 overflow-hidden">
+          <WishesSection eventParam={eventParam} inviteeName={fullInviteeName} />
+        </div>
+      </DeferredMount>
+
     </motion.div>
   );
 }

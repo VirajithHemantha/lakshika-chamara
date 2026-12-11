@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ event = 'both', inviteeName, sprefix
               ලක්ෂිකා <br className="sm:hidden" />
               <span className="text-[#C9A96E] font-normal mx-2 sm:mx-6 text-3xl sm:text-[4.5rem] lg:text-[6rem] inline-block -translate-y-1 sm:-translate-y-6 drop-shadow-[0_4px_12px_rgba(201,169,110,0.3)]">&</span>
               <br className="sm:hidden" />
-              චාමර
+              විරාජ්
 
             </h1>
           </div>
