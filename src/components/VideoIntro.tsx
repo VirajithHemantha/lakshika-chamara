@@ -112,7 +112,7 @@ export function VideoIntro({
           <>
             <video 
               className="intro-video"
-              src="/give_this_as_wedding_invitatio%20(online-video-cutter.com).mp4"
+              src="/gemini_generated_video_c4c972fc.mp4"
               autoPlay 
               muted 
               loop 
