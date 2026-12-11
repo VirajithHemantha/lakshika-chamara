@@ -14,17 +14,25 @@ export function VideoIntro({
   event = 'both',
   readyToTransition = true,
 }: VideoIntroProps) {
-  const [stage, setStage] = useState<'intro' | 'exiting'>('intro');
+  const [stage, setStage] = useState<'intro' | 'playing' | 'exiting'>('intro');
   const completedRef = useRef(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const handleEnter = () => {
-    if (!readyToTransition || completedRef.current) return;
+  const finish = () => {
+    if (completedRef.current) return;
     completedRef.current = true;
-    
-    if (onMusicStart) onMusicStart();
-    
     setStage('exiting');
     window.setTimeout(() => onComplete(), 800); // 800ms fade/blur out match
+  };
+
+  const handleEnter = () => {
+    if (!readyToTransition || stage !== 'intro') return;
+    if (onMusicStart) onMusicStart();
+    setStage('playing');
+    const video = videoRef.current;
+    if (!video) return finish();
+    video.currentTime = 0;
+    video.play().catch(() => finish());
   };
 
   return (
@@ -108,16 +116,17 @@ export function VideoIntro({
       `}</style>
       
       <div className={`intro-scene ${stage === 'exiting' ? 'is-exiting' : ''}`}>
+        <video
+          ref={videoRef}
+          className="intro-video"
+          src="/gemini_generated_video_c4c972fc.mp4#t=0.001"
+          preload="auto"
+          muted
+          playsInline
+          onEnded={finish}
+        />
         {stage === 'intro' && (
           <>
-            <video 
-              className="intro-video"
-              src="/gemini_generated_video_c4c972fc.mp4"
-              autoPlay 
-              muted 
-              loop 
-              playsInline
-            />
             <div className="intro-overlay" />
             <div className="intro-content">
               <div className="mt-12 mb-auto text-white drop-shadow-md">

@@ -63,6 +63,7 @@ export default function App() {
   const handleMusicStart = useCallback(() => {
     setIsMusicPlaying(true);
     const audio = ensureAudio();
+    audio.currentTime = 0;
     audio.play().catch(console.error);
   }, [ensureAudio]);
 
